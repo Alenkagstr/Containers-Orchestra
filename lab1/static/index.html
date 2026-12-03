@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookDiary</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/script.js" defer></script>
+</head>
+<body>
+
+    <!-- Верхняя панель -->
+    <header class="topbar">
+        <a class="logo" href="/">BookDiary</a>
+
+        <input type="search" id="search"
+               placeholder="Поиск по названию или автору...">
+
+        <button id="add-book" class="primary-button">
+            + Добавить книгу
+        </button>
+    </header>
+
+    <div class="layout">
+
+        <!-- Боковое меню -->
+        <aside class="sidebar">
+            <nav>
+                <button class="nav-item active" data-view="home">
+                    Главная
+                </button>
+                <button class="nav-item" data-view="all">
+                    Все книги
+                </button>
+                <button class="nav-item" data-view="diary">
+                    Читательский дневник
+                </button>
+                <button class="nav-item" data-view="stats">
+                    Статистика
+                </button>
+            </nav>
+
+            <div class="nav-label">МОИ ПОЛКИ</div>
+
+            <nav>
+                <button class="nav-item" data-view="reading">
+                    Читаю сейчас
+                </button>
+                <button class="nav-item" data-view="planned">
+                    В планах
+                </button>
+                <button class="nav-item" data-view="finished">
+                    Прочитанные
+                </button>
+                <button class="nav-item" data-view="liked">
+                    Понравились
+                </button>
+                <button class="nav-item" data-view="disliked">
+                    Не понравились
+                </button>
+                <button class="nav-item" data-view="abandoned">
+                    Недочитанные
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                Моя личная библиотека
+            </div>
+        </aside>
+
+        <!-- Основная часть сайта -->
+        <main class="main-content">
+
+            <div class="summary">
+                <div class="summary-item">
+                    <span>Прочитано</span>
+                    <strong id="stat-finished">0</strong>
+                </div>
+                <div class="summary-item">
+                    <span>Читаю сейчас</span>
+                    <strong id="stat-reading">0</strong>
+                </div>
+                <div class="summary-item">
+                    <span>В планах</span>
+                    <strong id="stat-planned">0</strong>
+                </div>
+                <div class="summary-item">
+                    <span>Прочитано страниц</span>
+                    <strong id="stat-pages">0</strong>
+                </div>
+            </div>
+
+            <div class="dashboard">
+
+                <div id="main-view">
+                    <section class="panel">
+                        <h2>Продолжить чтение</h2>
+                        <div class="book-grid" id="reading-books"></div>
+                    </section>
+
+                    <section class="panel">
+                        <h2>Недавно прочитанные</h2>
+                        <div class="book-grid" id="finished-books"></div>
+                    </section>
+
+                    <section class="panel">
+                        <h2>В планах</h2>
+                        <div class="book-grid" id="planned-books"></div>
+                    </section>
+                </div>
+
+                <!-- Правая панель -->
+                <aside class="right-sidebar">
+                    <section class="panel">
+                        <h2>Моя библиотека</h2>
+                        <p>Всего книг</p>
+                        <strong id="stat-total">0</strong>
+                        <p>Понравились</p>
+                        <strong id="stat-liked">0</strong>
+                    </section>
+
+                    <section class="panel">
+                        <h2>Из моих цитат</h2>
+                        <blockquote id="favorite-quote">
+                            Здесь появятся твои любимые цитаты.
+                        </blockquote>
+                    </section>
+                </aside>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Окно добавления и редактирования книги -->
+    <dialog id="book-dialog">
+        <form id="book-form">
+
+            <div class="dialog-header">
+                <h2 id="dialog-title">Добавить книгу</h2>
+                <button type="button" id="close-dialog">×</button>
+            </div>
+
+            <input type="hidden" id="book-id">
+
+            <label>Название
+                <input name="title" required>
+            </label>
+
+            <label>Автор
+                <input name="author" required>
+            </label>
+
+            <label>Жанр
+                <input name="genre">
+            </label>
+
+            <label>Ссылка на обложку
+                <input name="cover_url" type="url">
+            </label>
+
+            <label>Статус
+                <select name="status">
+                    <option value="planned">В планах</option>
+                    <option value="reading">Читаю сейчас</option>
+                    <option value="finished">Прочитана</option>
+                    <option value="abandoned">Недочитана</option>
+                </select>
+            </label>
+
+            <div class="form-row">
+                <label>Всего страниц
+                    <input name="total_pages" type="number"
+                           min="0" value="0">
+                </label>
+
+                <label>Прочитано страниц
+                    <input name="current_page" type="number"
+                           min="0" value="0">
+                </label>
+            </div>
+
+            <div class="form-row">
+                <label>Оценка
+                    <select name="rating">
+                        <option value="">Без оценки</option>
+                        <option value="1">1 ★</option>
+                        <option value="2">2 ★★</option>
+                        <option value="3">3 ★★★</option>
+                        <option value="4">4 ★★★★</option>
+                        <option value="5">5 ★★★★★</option>
+                    </select>
+                </label>
+
+                <label>Впечатление
+                    <select name="liked">
+                        <option value="">Не определено</option>
+                        <option value="true">Понравилась</option>
+                        <option value="false">Не понравилась</option>
+                    </select>
+                </label>
+            </div>
+
+            <div class="form-row">
+                <label>Начало чтения
+                    <input name="start_date" type="date">
+                </label>
+
+                <label>Окончание чтения
+                    <input name="finish_date" type="date">
+                </label>
+            </div>
+
+            <label>Личный отзыв
+                <textarea name="review" rows="4"></textarea>
+            </label>
+
+            <label>Любимая цитата
+                <textarea name="quote" rows="3"></textarea>
+            </label>
+
+            <p id="form-error" role="alert"></p>
+
+            <div class="dialog-actions">
+                <button type="button" id="delete-book" hidden>
+                    Удалить книгу
+                </button>
+                <button type="submit" class="primary-button">
+                    Сохранить
+                </button>
+            </div>
+
+        </form>
+    </dialog>
+
+</body>
+</html>

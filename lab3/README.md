@@ -91,11 +91,7 @@ minikube service nextcloud --url
 
 ![PVC](screenshots/pvc.png)
 
-**Интерфейс Nextcloud**
-
-![Nextcloud](screenshots/nextcloud.png)
-
-**Проверка восстановления PostgreSQL**
+**Восстановление работы Nextcloud после запуска PostgreSQL**
 
 ![Recovery](screenshots/recovery.png)
 

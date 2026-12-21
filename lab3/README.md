@@ -91,10 +91,6 @@ minikube service nextcloud --url
 
 ![PVC](screenshots/pvc.png)
 
-**Восстановление работы Nextcloud после запуска PostgreSQL**
-
-![Recovery](screenshots/recovery.png)
-
 **Остановка PostgreSQL**
 
 ![PostgreSQL stopped](screenshots/postgres-stopped.png)
@@ -102,6 +98,10 @@ minikube service nextcloud --url
 **Недоступность приложения**
 
 ![Unavailable](screenshots/unavailable.png)
+
+**Восстановление работы Nextcloud после запуска PostgreSQL**
+
+![Recovery](screenshots/recovery.png)
 
 ## Ответы на вопросы
 

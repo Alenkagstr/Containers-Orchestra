@@ -51,20 +51,49 @@ minikube service bookdiary -n bookdiary --url
 - В интерфейсе приложения отображается добавленная книга с прочитанными страницами.
 - После удаления Pod PostgreSQL командой `kubectl delete pod -n bookdiary -l app=postgres` Kubernetes автоматически создал новый Pod. После восстановления книга сохранилась благодаря постоянному хранилищу.
 
+
 ## Скриншоты
 
-| № | Этап | Скриншот |
-|---|---|---|
-| 01 | Состояние кластера | [Скриншот](screenshots/01-cluster-status.png) |
-| 02 | Сборка и загрузка образа | [Скриншот](screenshots/02-custom-image.png) |
-| 03 | ConfigMap и Secret | [Скриншот](screenshots/03-configmap-secret.png) |
-| 04 | Постоянное хранилище | [Скриншот](screenshots/04-persistent-volume.png) |
-| 05 | Запуск PostgreSQL | [Скриншот](screenshots/05-postgres-deployment.png) |
-| 06 | Запуск BookDiary | [Скриншот](screenshots/06-app-startup.png) |
-| 07 | Выполнение init-контейнера | [Скриншот](screenshots/07-init-container.png) |
-| 08 | Ресурсы Kubernetes | [Скриншот](screenshots/08-kubernetes-resources.png) |
-| 09 | Работа приложения | [Скриншот](screenshots/09-bookdiary-working.png) |
-| 10 | Восстановление Pod | [Скриншот](screenshots/10-pod-recovery.png) |
+### 1. Проверка состояния кластера Minikube
+
+![Состояние кластера](screenshots/01-cluster-status.png)
+
+### 2. Сборка и загрузка собственного Docker-образа
+
+![Кастомный образ](screenshots/02-custom-image.png)
+
+### 3. Создание ConfigMap и Secret
+
+![ConfigMap и Secret](screenshots/03-configmap-secret.png)
+
+### 4. Создание постоянного хранилища
+
+![PersistentVolume](screenshots/04-persistent-volume.png)
+
+### 5. Запуск PostgreSQL
+
+![Запуск PostgreSQL](screenshots/05-postgres-deployment.png)
+
+### 6. Запуск приложения BookDiary
+
+![Запуск приложения](screenshots/06-app-startup.png)
+
+### 7. Выполнение init-контейнера
+
+![Init-контейнер](screenshots/07-init-container.png)
+
+### 8. Созданные ресурсы Kubernetes
+
+![Ресурсы Kubernetes](screenshots/08-kubernetes-resources.png)
+
+### 9. Работающее приложение BookDiary
+
+![Интерфейс приложения](screenshots/09-bookdiary-working.png)
+
+### 10. Автоматическое восстановление Pod PostgreSQL
+
+![Восстановление Pod](screenshots/10-pod-recovery.png)
+
 
 ## Вывод
 

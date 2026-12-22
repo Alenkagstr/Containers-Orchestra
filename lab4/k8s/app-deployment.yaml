@@ -1,0 +1,61 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bookdiary
+  namespace: bookdiary
+  labels:
+    app: bookdiary
+    project: bookdiary
+    lab: "4"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: bookdiary
+  template:
+    metadata:
+      labels:
+        app: bookdiary
+        project: bookdiary
+        lab: "4"
+    spec:
+      initContainers:
+        - name: init-db
+          image: bookdiary:lab4
+          imagePullPolicy: Never
+          command:
+            - sh
+            - -c
+            - |
+              until python init_db.py; do
+                echo "Waiting for PostgreSQL..."
+                sleep 5
+              done
+          envFrom:
+            - configMapRef:
+                name: bookdiary-config
+            - secretRef:
+                name: bookdiary-secret
+      containers:
+        - name: app
+          image: bookdiary:lab4
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: bookdiary-config
+            - secretRef:
+                name: bookdiary-secret
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 5

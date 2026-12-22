@@ -19,3 +19,4 @@
 | 1 | Docker | Сборка образов, запуск контейнера, оптимизация Dockerfile и постоянное хранение данных | [Lab 1](./lab1) |
 | 2 | Docker Compose | Переход на PostgreSQL, настройка взаимодействия трёх сервисов, сети, volume и healthcheck | [Lab 2](./lab2) |
 | 3 | Kubernetes | Развёртывание Nextcloud и PostgreSQL в Kubernetes с использованием Minikube | [Lab 3](./lab3) |
+| 4 | More Kubernetes | Развёртывание собственного приложения BookDiary и PostgreSQL в Kubernetes | [lab4](./lab4) |
